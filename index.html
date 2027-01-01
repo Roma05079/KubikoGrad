@@ -23,7 +23,7 @@ h1{margin:4px 0 10px;font-size:24px;font-weight:900}
 .part{flex:none;width:74px;height:66px;padding:2px;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-width:1px}
 .need{display:inline-flex;align-items:center;flex:none;font-weight:700;background:#eef6ff;border-radius:8px;padding:2px 8px}
 .part{touch-action:pan-x;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border:1px solid var(--line);border-radius:8px;cursor:grab}.part img{width:52px;height:44px;object-fit:contain;pointer-events:none}#drag{position:fixed;width:90px;pointer-events:none;z-index:5;transform:translate(-50%,-90%)}
-#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#fx{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;pointer-events:none}
 body{background:linear-gradient(160deg,#fff3b0,#ffd1e8 45%,#c5ecff) fixed}
 h1{font-size:30px;background:linear-gradient(90deg,#e3121d,#f57c20,#0c9447,#0a62c2,#7d4bb5);-webkit-background-clip:text;background-clip:text;color:transparent}
 button{background:#fff}#tabs button:nth-child(5n+1),#own{background:#ff5d73;color:#1b1b1f}#tabs button:nth-child(5n+2){background:#ffb02e}#tabs button:nth-child(5n+3){background:#5ee08a}#tabs button:nth-child(5n+4){background:#55c8ff}#tabs button:nth-child(5n){background:#c99bff}#tabs button.on{outline:3px solid #1b1b1f;background:#ffe600}
@@ -33,6 +33,7 @@ button{background:#fff}#tabs button:nth-child(5n+1),#own{background:#ff5d73;colo
 .part{background:#fff;border:2px solid #2fa8ff}.part.off{opacity:.3;filter:grayscale(1)}svg{width:18px;height:18px;vertical-align:-3px}
 .sw{flex:none;width:34px;height:34px;border-radius:50%;padding:0}.sw.on{outline:3px solid #1b1b1f;outline-offset:2px}#myname{font:inherit;font-weight:700;flex:1;min-width:0;border:2px solid #1b1b1f;border-radius:8px;padding:4px 8px}
 </style></head><body>
+<div id="load" style="position:fixed;top:0;left:0;right:0;bottom:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#ffd23d,#ff7a59 50%,#5b7cfa);color:#fff;font:bold 4vmax system-ui,sans-serif;text-align:center">🧱<p>Подождите, идёт загрузка…</p></div>
 <div id="cat"><h1>Кубикоград</h1><button id="own"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#1b1b1f" stroke-width="4" stroke-linecap="round"/></svg> Создать свой конструктор</button><div id="tabs"></div><div id="grid"></div></div>
 <div id="game" hidden>
 <div id="top"><button id="back">Каталог</button><b id="name"></b><input id="myname" aria-label="Название" maxlength="30" hidden><button id="zo" aria-label="Дальше">−</button><button id="zi" aria-label="Ближе">+</button></div>
@@ -42,8 +43,8 @@ button{background:#fff}#tabs button:nth-child(5n+1),#own{background:#ff5d73;colo
 <div id="play" hidden><p style="margin:2px 0 8px">Крутите пальцем. Нажимайте на двери.</p><div class="row"><button id="in">Заглянуть внутрь</button><button id="doors">Открыть всё</button><button id="spin">Вращать</button><button id="edit">Убрать детали</button><button id="again">Собрать заново</button></div></div>
 </div></div>
 <canvas id="fx"></canvas>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
+
+<script type="text/plain" id="app">
 const $=id=>document.getElementById(id);
 const R='#d01012',Y='#ffcf00',B='#0a62c2',G='#0c9447',W='#e6e6ea',K='#2b2b2f',O='#f57c20',P='#ef78b0',T='#d9bb7b',N='#7b4a25',S='#9aa0a6',L='#7ec8f0',V='#7d4bb5',A='#9ccc2c';
 let P_=[],lvl=0;
@@ -283,4 +284,10 @@ function party(){fx.width=innerWidth;fx.height=innerHeight;for(let i=0;i<220;i++
  doorsG.children.forEach(o=>{const u=o.userData.o;o.rotation[u[0]]+=(o.userData.open*u[1]-o.rotation[u[0]])*.12});
  look(cam,F,th,ph,zoom);rn.render(sc,cam)})(0);
 catalog();
-</script></body></html>
+</script><script>(function(){if(window.CSS&&CSS.supports&&CSS.supports('aspect-ratio','1'))return;var R=[[".card img", "1"]];function n(v){var p=String(v).split('/');return p[0]/(p[1]||1)}
+function f(){R.forEach(function(r){[].forEach.call(document.querySelectorAll(r[0]),function(e){var w=e.offsetWidth;if(w)e.style.height=w/n(r[1])+'px'})});[].forEach.call(document.querySelectorAll('[style*="aspect-ratio"]'),function(e){var m=e.getAttribute('style').match(/aspect-ratio:\s*([\d.\/]+)/);if(m&&e.offsetWidth)e.style.height=e.offsetWidth/n(m[1])+'px'})}
+var t;function q(){clearTimeout(t);t=setTimeout(f,50)}new MutationObserver(q).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden']});addEventListener('resize',q);q()})()</script><script>(function(){var l=document.getElementById('load'),t=document.createElement('script');
+function fail(){l.querySelector('p').textContent='Не удалось загрузить. Проверьте интернет и обновите страницу.'}
+t.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';t.onerror=fail;
+t.onload=function(){setTimeout(function(){var a=document.createElement('script');a.text=document.getElementById('app').text;var ok=true;function h(){ok=false;fail()}addEventListener('error',h);document.body.appendChild(a);removeEventListener('error',h);if(ok)setTimeout(function(){l.parentNode.removeChild(l)},100)},100)};
+setTimeout(function(){document.body.appendChild(t)},100)})()</script></body></html>
